@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+html, body{
+width:100%;
+height:100%;
+margin:0;
+padding:0;
+overflow:hidden;
+font-family:Arial, sans-serif;
+background:#ffe6eb;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:white;
+padding:18px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+width:90%;
+max-width:380px;
+max-height:95vh;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+text-align:center;
+position:relative;
+}
+
+/* TOP IMAGE */
+.top-img{
+width:100%;
+height:180px;
+overflow:hidden;
+border-radius:12px;
+}
+
+.top-img img{
+width:100%;
+height:100%;
+object-fit:contain;   /* auto fit */
+display:block;
+}
+
+/* TITLE */
+h1{
+color:#e6005c;
+font-size:22px;
+margin:10px 0;
+}
+
+/* BUTTON AREA */
+.buttons{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+margin:10px 0;
+}
+
+button{
+padding:10px 22px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+
+#yes{
+background:#ff4d79;
+color:white;
+}
+
+#no{
+background:#999;
+color:white;
+position:relative;
+}
+
+/* YES BIG MODE */
+.big-yes{
+transform:scale(1.6);
+box-shadow:0 0 25px rgba(255,77,121,0.6);
+}
+
+/* GIF */
+#gif{
+display:none;
+margin-top:10px;
+}
+
+#gif img{
+width:180px;
+border-radius:10px;
+}
+
+/* FOOTER */
+.footer-text{
+font-size:12px;
+color:#b30047;
+font-style:italic;
+margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<!-- IMAGE -->
+<div class="top-img">
+<img src="emoji.png" alt="Our Photo">
+</div>
+
+<h1>Hi Andrea, will you be my Valentine? ❤️</h1>
+
+<div class="buttons">
+<button id="yes">Yes</button>
+<button id="no">No</button>
+</div>
+
+<div id="gif">
+<h2>Yaayyy!! 😂💖</h2>
+<img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Gif">
+</div>
+
+<div class="footer-text">
+"No" seems a bit shy... try harder! Hahahhaa
+</div>
+
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const gifDiv = document.getElementById("gif");
+
+function chaosMode(){
+/* No button escapes */
+noButton.style.position = "fixed";
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 50);
+noButton.style.left = x + "px";
+noButton.style.top = y + "px";
+
+/* Yes button grows */
+yesButton.classList.add("big-yes");
+}
+
+/* Desktop */
+noButton.addEventListener("mouseover", chaosMode);
+
+/* Mobile */
+noButton.addEventListener("touchstart", chaosMode);
+
+yesButton.addEventListener("click", ()=>{
+gifDiv.style.display = "block";
+});
+</script>
+
+</body>
+</html>
